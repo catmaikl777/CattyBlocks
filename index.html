@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>CattyBlocks — конструктор игр</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header id="app-header" class="app-header">
+      <button id="btn-back" class="icon-btn" aria-label="Назад">‹</button>
+      <div class="app-title-wrap">
+        <div class="app-logo">🐾</div>
+        <div class="app-text">
+          <div id="app-title" class="app-title">CattyBlocks</div>
+          <div class="app-subtitle">конструктор игр</div>
+        </div>
+      </div>
+      <div id="app-actions" class="app-actions">
+        <button id="btn-sound" class="icon-btn" aria-label="Звук редактора">🔊</button>
+        <button id="btn-menu" class="icon-btn" aria-label="Меню проекта">⋮</button>
+      </div>
+    </header>
+
+    <main id="app-main" class="app-main">
+      <section id="scr-projects" class="screen active"></section>
+
+      <section id="scr-project" class="screen">
+        <div class="project-tabs" id="project-tabs">
+          <button class="tab" data-tab="scene" aria-pressed="true">Сцена</button>
+          <button class="tab" data-tab="objects" aria-pressed="false">Объекты</button>
+          <button class="tab" data-tab="data" aria-pressed="false">Данные</button>
+          <button class="tab" data-tab="ui" aria-pressed="false">UI</button>
+          <button class="tab" data-tab="assets" aria-pressed="false">Ассеты</button>
+        </div>
+        <div id="project-content"></div>
+      </section>
+
+      <section id="scr-object" class="screen">
+        <div class="object-tabs" id="object-tabs">
+          <button class="tab" data-tab="view" aria-pressed="true">Вид</button>
+          <button class="tab" data-tab="physics" aria-pressed="false">Физика</button>
+          <button class="tab" data-tab="logic" aria-pressed="false">Логика</button>
+        </div>
+        <div id="object-content"></div>
+      </section>
+
+      <section id="scr-blocks" class="screen">
+        <div class="blocks-header">
+          <h2>Редактор блоков</h2>
+          <button id="btn-palette-open" class="btn acc">Палитра</button>
+        </div>
+        <div id="blocks-canvas-wrap" class="blocks-canvas-wrap">
+          <canvas id="blocks-canvas" class="blocks-canvas" touch-action="none"></canvas>
+          <div id="blocks-grid" class="blocks-grid"></div>
+        </div>
+        <div id="blocks-toolbar" class="blocks-toolbar">
+          <button id="btn-block-zoom-out" class="icon-btn">−</button>
+          <span id="blocks-zoom-val" class="zoom-val">100%</span>
+          <button id="btn-block-zoom-in" class="icon-btn">+</button>
+          <button id="btn-block-delete" class="icon-btn warn">🗑</button>
+        </div>
+      </section>
+
+      <section id="scr-palette" class="screen">
+        <div class="palette-header">
+          <h2>Палитра блоков</h2>
+          <input type="search" id="palette-search" placeholder="Поиск блоков...">
+        </div>
+        <div id="palette-list" class="palette-list"></div>
+      </section>
+
+      <section id="scr-sprite" class="screen">
+        <div class="sprite-header">
+          <h2>Редактор спрайта</h2>
+          <div class="sprite-controls">
+            <select id="sprite-grid-size">
+              <option value="8">8×8</option>
+              <option value="16" selected>16×16</option>
+              <option value="24">24×24</option>
+              <option value="32">32×32</option>
+              <option value="64">64×64</option>
+            </select>
+            <button id="sprite-tool-pencil" class="tool-btn active" data-tool="pencil">🖊</button>
+            <button id="sprite-tool-eraser" class="tool-btn" data-tool="eraser">🧽</button>
+            <button id="sprite-tool-fill" class="tool-btn" data-tool="fill">🎨</button>
+            <button id="sprite-tool-picker" class="tool-btn" data-tool="picker">💧</button>
+            <input type="color" id="sprite-color" value="#b4f03a">
+          </div>
+        </div>
+        <div class="sprite-body">
+          <div id="sprite-canvas-wrap" class="sprite-canvas-wrap">
+            <canvas id="sprite-canvas" class="sprite-canvas" touch-action="none"></canvas>
+          </div>
+          <div id="sprite-palette" class="sprite-palette"></div>
+        </div>
+        <div class="sprite-footer">
+          <button id="btn-sprite-preview" class="btn">Предпросмотр</button>
+          <button id="btn-sprite-save" class="btn acc">Сохранить</button>
+        </div>
+      </section>
+
+      <section id="scr-play" class="screen play-screen">
+        <canvas id="game-canvas" class="game-canvas" touch-action="none"></canvas>
+        <button id="btn-exit-game" class="icon-btn exit-btn" aria-label="Выйти из игры">✕</button>
+      </section>
+    </main>
+
+    <nav id="bottom-nav" class="bottom-nav"></nav>
+
+    <div id="toast" class="toast"></div>
+    <div id="sheet-overlay" class="sheet-overlay"></div>
+    <div id="sheet" class="sheet">
+      <button id="sheet-close" class="sheet-close">✕</button>
+      <div id="sheet-content"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
