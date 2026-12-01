@@ -1,121 +1,280 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>CattyBlocks — конструктор игр</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#080A09">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>CattyBlocks — конструктор игр</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="app">
-    <header id="app-header" class="app-header">
-      <button id="btn-back" class="icon-btn" aria-label="Назад">‹</button>
-      <div class="app-title-wrap">
-        <div class="app-logo">🐾</div>
-        <div class="app-text">
-          <div id="app-title" class="app-title">CattyBlocks</div>
-          <div class="app-subtitle">конструктор игр</div>
+<div id="app">
+
+  <!-- Header -->
+  <header class="cb-header" role="banner">
+    <div class="cb-header-row">
+      <button class="cb-iconbtn cb-btn-back" id="btn-nav-back" aria-label="Назад">‹</button>
+      <div class="cb-brand">
+        <div class="cb-logo" aria-hidden="true">🐱</div>
+        <div>
+          <div class="cb-brand-name">CattyBlocks</div>
+          <div class="cb-brand-tag">конструктор игр</div>
         </div>
       </div>
-      <div id="app-actions" class="app-actions">
-        <button id="btn-sound" class="icon-btn" aria-label="Звук редактора">🔊</button>
-        <button id="btn-menu" class="icon-btn" aria-label="Меню проекта">⋮</button>
-      </div>
-    </header>
-
-    <main id="app-main" class="app-main">
-      <section id="scr-projects" class="screen active"></section>
-
-      <section id="scr-project" class="screen">
-        <div class="project-tabs" id="project-tabs">
-          <button class="tab" data-tab="scene" aria-pressed="true">Сцена</button>
-          <button class="tab" data-tab="objects" aria-pressed="false">Объекты</button>
-          <button class="tab" data-tab="data" aria-pressed="false">Данные</button>
-          <button class="tab" data-tab="ui" aria-pressed="false">UI</button>
-          <button class="tab" data-tab="assets" aria-pressed="false">Ассеты</button>
-        </div>
-        <div id="project-content"></div>
-      </section>
-
-      <section id="scr-object" class="screen">
-        <div class="object-tabs" id="object-tabs">
-          <button class="tab" data-tab="view" aria-pressed="true">Вид</button>
-          <button class="tab" data-tab="physics" aria-pressed="false">Физика</button>
-          <button class="tab" data-tab="logic" aria-pressed="false">Логика</button>
-        </div>
-        <div id="object-content"></div>
-      </section>
-
-      <section id="scr-blocks" class="screen">
-        <div class="blocks-header">
-          <h2>Редактор блоков</h2>
-          <button id="btn-palette-open" class="btn acc">Палитра</button>
-        </div>
-        <div id="blocks-canvas-wrap" class="blocks-canvas-wrap">
-          <canvas id="blocks-canvas" class="blocks-canvas" touch-action="none"></canvas>
-          <div id="blocks-grid" class="blocks-grid"></div>
-        </div>
-        <div id="blocks-toolbar" class="blocks-toolbar">
-          <button id="btn-block-zoom-out" class="icon-btn">−</button>
-          <span id="blocks-zoom-val" class="zoom-val">100%</span>
-          <button id="btn-block-zoom-in" class="icon-btn">+</button>
-          <button id="btn-block-delete" class="icon-btn warn">🗑</button>
-        </div>
-      </section>
-
-      <section id="scr-palette" class="screen">
-        <div class="palette-header">
-          <h2>Палитра блоков</h2>
-          <input type="search" id="palette-search" placeholder="Поиск блоков...">
-        </div>
-        <div id="palette-list" class="palette-list"></div>
-      </section>
-
-      <section id="scr-sprite" class="screen">
-        <div class="sprite-header">
-          <h2>Редактор спрайта</h2>
-          <div class="sprite-controls">
-            <select id="sprite-grid-size">
-              <option value="8">8×8</option>
-              <option value="16" selected>16×16</option>
-              <option value="24">24×24</option>
-              <option value="32">32×32</option>
-              <option value="64">64×64</option>
-            </select>
-            <button id="sprite-tool-pencil" class="tool-btn active" data-tool="pencil">🖊</button>
-            <button id="sprite-tool-eraser" class="tool-btn" data-tool="eraser">🧽</button>
-            <button id="sprite-tool-fill" class="tool-btn" data-tool="fill">🎨</button>
-            <button id="sprite-tool-picker" class="tool-btn" data-tool="picker">💧</button>
-            <input type="color" id="sprite-color" value="#b4f03a">
-          </div>
-        </div>
-        <div class="sprite-body">
-          <div id="sprite-canvas-wrap" class="sprite-canvas-wrap">
-            <canvas id="sprite-canvas" class="sprite-canvas" touch-action="none"></canvas>
-          </div>
-          <div id="sprite-palette" class="sprite-palette"></div>
-        </div>
-        <div class="sprite-footer">
-          <button id="btn-sprite-preview" class="btn">Предпросмотр</button>
-          <button id="btn-sprite-save" class="btn acc">Сохранить</button>
-        </div>
-      </section>
-
-      <section id="scr-play" class="screen play-screen">
-        <canvas id="game-canvas" class="game-canvas" touch-action="none"></canvas>
-        <button id="btn-exit-game" class="icon-btn exit-btn" aria-label="Выйти из игры">✕</button>
-      </section>
-    </main>
-
-    <nav id="bottom-nav" class="bottom-nav"></nav>
-
-    <div id="toast" class="toast"></div>
-    <div id="sheet-overlay" class="sheet-overlay"></div>
-    <div id="sheet" class="sheet">
-      <button id="sheet-close" class="sheet-close">✕</button>
-      <div id="sheet-content"></div>
+      <div class="cb-header-spacer"></div>
+      <button class="cb-iconbtn" id="btn-sound" aria-label="Звук редактора">🔊</button>
+      <button class="cb-iconbtn cb-btn-play" id="btn-header-play" aria-label="Играть">▶</button>
     </div>
+  </header>
+
+  <!-- Screen: Projects -->
+  <section id="scr-projects" class="cb-screen cb-screen-active" role="region" aria-label="Проекты">
+    <div class="cb-page">
+      <h1 class="cb-page-title">Проекты</h1>
+      <div class="cb-toolbar">
+        <button class="cb-btn cb-btn-primary cb-btn-wide" id="btn-new-project" aria-label="Новый проект">+ Новый проект</button>
+      </div>
+      <div id="projects-list" class="cb-list"></div>
+      <div id="projects-empty" class="cb-empty">
+        <div class="cb-empty-icon">📦</div>
+        <div class="cb-empty-title">Проектов пока нет</div>
+        <div class="cb-empty-sub">Создайте первый проект, чтобы начать.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen: Project -->
+  <section id="scr-project" class="cb-screen" role="region" aria-label="Редактор проекта">
+    <div class="cb-page">
+      <div class="cb-project-header">
+        <h1 class="cb-page-title" id="project-name-display">Без названия</h1>
+        <div class="cb-chip-row" id="project-chips"></div>
+      </div>
+      <div class="cb-toolbar cb-export-toolbar">
+        <button class="cb-btn cb-btn-outline cb-btn-wide" id="btn-export-catty" aria-label="Экспорт .catty">💾 Экспорт .catty</button>
+        <button class="cb-btn cb-btn-outline cb-btn-wide" id="btn-export-html" aria-label="Экспорт .html">📦 Экспорт .html</button>
+        <label style="display:none;"><input type="file" id="btn-import-catty" accept=".catty,.json" aria-label="Импорт .catty"></label>
+        <button class="cb-btn cb-btn-outline cb-btn-wide" id="btn-import-catty-btn" aria-label="Импорт .catty">📂 Импорт .catty</button>
+      </div>
+      <div class="cb-tabs" role="tablist">
+        <button class="cb-tab cb-tab-active" role="tab" data-tab="scene">Сцена</button>
+        <button class="cb-tab" role="tab" data-tab="objects">Объекты</button>
+        <button class="cb-tab" role="tab" data-tab="data">Данные</button>
+        <button class="cb-tab" role="tab" data-tab="ui">UI</button>
+        <button class="cb-tab" role="tab" data-tab="assets">Ассеты</button>
+      </div>
+      <div class="cb-tabpanel" id="panel-scene">
+        <div class="cb-toolbar">
+          <button class="cb-btn cb-btn-icon" id="btn-add-object" aria-label="Добавить объект">+ Объект</button>
+          <button class="cb-btn cb-btn-icon" id="btn-add-scene" aria-label="Добавить сцену">+ Сцена</button>
+        </div>
+        <div id="scene-list" class="cb-list"></div>
+      </div>
+      <div class="cb-tabpanel cb-hidden" id="panel-objects">
+        <div class="cb-toolbar">
+          <button class="cb-btn cb-btn-icon" id="btn-list-add-object" aria-label="Добавить объект">+ Объект</button>
+        </div>
+        <div id="objects-list" class="cb-list"></div>
+      </div>
+      <div class="cb-tabpanel cb-hidden" id="panel-data">
+        <div class="cb-empty">
+          <div class="cb-empty-icon">🗂️</div>
+          <div class="cb-empty-title">Данные проекта</div>
+          <div class="cb-empty-sub">Переменные, списки, словари и профили.</div>
+        </div>
+      </div>
+      <div class="cb-tabpanel cb-hidden" id="panel-ui">
+        <div class="cb-empty">
+          <div class="cb-empty-icon">🧩</div>
+          <div class="cb-empty-title">Игровой UI</div>
+          <div class="cb-empty-sub">Виджеты создаются пользователем.</div>
+        </div>
+      </div>
+      <div class="cb-tabpanel cb-hidden" id="panel-assets">
+        <div class="cb-empty">
+          <div class="cb-empty-icon">🖼️</div>
+          <div class="cb-empty-title">Ассеты</div>
+          <div class="cb-empty-sub">Спрайты, звуки, шрифты.</div>
+        </div>
+      </div>
+      <button class="cb-fab" id="btn-game-play" aria-label="Играть">▶</button>
+    </div>
+  </section>
+
+  <!-- Screen: Object -->
+  <section id="scr-object" class="cb-screen" role="region" aria-label="Редактор объекта">
+    <div class="cb-page">
+      <div class="cb-object-header">
+        <h1 class="cb-page-title" id="object-name-display">Объект</h1>
+        <div class="cb-chip-row" id="object-chips"></div>
+      </div>
+      <div class="cb-tabs" role="tablist">
+        <button class="cb-tab cb-tab-active" role="tab" data-tab="view">Вид</button>
+        <button class="cb-tab" role="tab" data-tab="physics">Физика</button>
+        <button class="cb-tab" role="tab" data-tab="logic">Логика / Скрипты</button>
+      </div>
+      <div class="cb-tabpanel" id="panel-view">
+        <div class="cb-field">
+          <label class="cb-field-label">Спрайт</label>
+          <select class="cb-select" id="obj-sprite"></select>
+        </div>
+        <div class="cb-field">
+          <label class="cb-field-label">Позиция X</label>
+          <input type="number" class="cb-input" id="obj-x" value="0">
+        </div>
+        <div class="cb-field">
+          <label class="cb-field-label">Позиция Y</label>
+          <input type="number" class="cb-input" id="obj-y" value="0">
+        </div>
+        <div class="cb-field">
+          <label class="cb-field-label">Поворот</label>
+          <input type="number" class="cb-input" id="obj-rot" value="0">
+        </div>
+        <div class="cb-field">
+          <label class="cb-field-label">Масштаб</label>
+          <input type="number" class="cb-input" id="obj-scale" value="1" step="0.1">
+        </div>
+        <div class="cb-field">
+          <label class="cb-field-label">Прозрачность</label>
+          <input type="number" class="cb-input" id="obj-alpha" value="1" step="0.01" min="0" max="1">
+        </div>
+        <div class="cb-field">
+          <label class="cb-field-label">Слой</label>
+          <input type="number" class="cb-input" id="obj-layer" value="0">
+        </div>
+        <button class="cb-btn cb-btn-outline cb-btn-wide" id="btn-open-sprite-editor" aria-label="Редактор спрайта">Редактор спрайта</button>
+      </div>
+      <div class="cb-tabpanel cb-hidden" id="panel-physics">
+        <div class="cb-field">
+          <label class="cb-field-checkbox">
+            <input type="checkbox" id="obj-body-enabled"> Включить тело
+          </label>
+        </div>
+        <div class="cb-field">
+          <label class="cb-field-label">Тип тела</label>
+          <select class="cb-select" id="obj-body-type">
+            <option value="static">static</option>
+            <option value="dynamic">dynamic</option>
+            <option value="kinematic">kinematic</option>
+          </select>
+        </div>
+        <div class="cb-field">
+          <label class="cb-field-label">Масса</label>
+          <input type="number" class="cb-input" id="obj-mass" value="1">
+        </div>
+        <div class="cb-field">
+          <label class="cb-field-label">Гравитация</label>
+          <input type="number" class="cb-input" id="obj-gravity" value="0">
+        </div>
+        <div class="cb-field">
+          <label class="cb-field-label">Трение</label>
+          <input type="number" class="cb-input" id="obj-friction" value="0.1" step="0.01">
+        </div>
+        <div class="cb-field">
+          <label class="cb-field-label">Упругость</label>
+          <input type="number" class="cb-input" id="obj-restitution" value="0" step="0.01">
+        </div>
+        <button class="cb-btn cb-btn-outline cb-btn-wide" id="obj-add-collider" aria-label="Добавить коллайдер">+ Коллайдер</button>
+      </div>
+      <div class="cb-tabpanel cb-hidden" id="panel-logic">
+        <div class="cb-toolbar">
+          <button class="cb-btn cb-btn-icon" id="btn-open-blocks" aria-label="Редактор блоков">Блоки</button>
+        </div>
+        <div id="object-scripts-list" class="cb-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen: Block editor -->
+  <section id="scr-blocks" class="cb-screen cb-screen-full" role="region" aria-label="Редактор блоков">
+    <div class="cb-blocks-shell">
+      <header class="cb-blocks-header">
+        <button class="cb-iconbtn" id="btn-blocks-back" aria-label="Назад">‹</button>
+        <h2 class="cb-blocks-title" id="blocks-title">Скрипт</h2>
+        <button class="cb-btn cb-btn-primary cb-btn-small" id="btn-blocks-run" aria-label="Запустить скрипт">▶</button>
+      </header>
+      <div class="cb-blocks-canvas-wrap">
+        <canvas id="cb-blocks-canvas" class="cb-blocks-canvas"></canvas>
+        <div class="cb-blocks-hint" id="blocks-hint">Перетащите блок из палитры</div>
+      </div>
+      <aside class="cb-blocks-palette-wrap">
+        <div class="cb-search-wrap">
+          <input type="text" class="cb-input cb-input-small" id="blocks-search" placeholder="Поиск блоков...">
+        </div>
+        <div class="cb-blocks-palette" id="blocks-palette"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Screen: Sprite editor -->
+  <section id="scr-sprite" class="cb-screen cb-screen-full" role="region" aria-label="Редактор спрайта">
+    <div class="cb-sprite-shell">
+      <header class="cb-sprite-header">
+        <button class="cb-iconbtn" id="btn-sprite-back" aria-label="Назад">‹</button>
+        <h2 class="cb-sprite-title" id="sprite-title">Спрайт</h2>
+        <button class="cb-btn cb-btn-primary cb-btn-small" id="btn-sprite-save" aria-label="Сохранить">Сохранить</button>
+      </header>
+      <div class="cb-sprite-body">
+        <div class="cb-sprite-toolbar">
+          <div class="cb-toggle-group" id="sprite-grid-size">
+            <button class="cb-chip cb-chip-active" data-size="8">8×8</button>
+            <button class="cb-chip" data-size="16">16×16</button>
+            <button class="cb-chip" data-size="24">24×24</button>
+            <button class="cb-chip" data-size="32">32×32</button>
+            <button class="cb-chip" data-size="64">64×64</button>
+          </div>
+          <div class="cb-toggle-group" id="sprite-tool">
+            <button class="cb-chip cb-chip-active" data-tool="pencil">Карандаш</button>
+            <button class="cb-chip" data-tool="eraser">Ластик</button>
+            <button class="cb-chip" data-tool="fill">Заливка</button>
+            <button class="cb-chip" data-tool="picker">Пипетка</button>
+            <button class="cb-chip" data-tool="line">Линия</button>
+            <button class="cb-chip" data-tool="rect">Прям.</button>
+            <button class="cb-chip" data-tool="ellipse">Эллипс</button>
+          </div>
+        </div>
+        <div class="cb-sprite-canvas-wrap">
+          <canvas id="cb-sprite-canvas"></canvas>
+        </div>
+        <div class="cb-sprite-palette">
+          <div class="cb-palette-row" id="sprite-palette"></div>
+          <input type="color" id="sprite-color" value="#B4F03A">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen: Game (fullscreen) -->
+  <section id="scr-play" class="cb-screen cb-hidden cb-game-full" role="region" aria-label="Игра">
+    <div id="game-container">
+      <canvas id="game-canvas" tabindex="0" aria-label="Игровой холст"></canvas>
+      <div id="game-overlay" class="cb-game-overlay cb-hidden"></div>
+    </div>
+    <button id="btn-game-exit" class="cb-game-exit" aria-label="Выйти из игры">✕</button>
+  </section>
+
+  <!-- Toast -->
+  <div id="cb-toast" class="cb-toast cb-hidden" role="status" aria-live="polite"></div>
+
+  <!-- Bottom sheet placeholder -->
+  <div id="cb-sheet" class="cb-sheet cb-hidden">
+    <div class="cb-sheet-handle"></div>
+    <div class="cb-sheet-content"></div>
+    <button class="cb-sheet-close" id="cb-sheet-close">Закрыть</button>
   </div>
-  <script src="app.js"></script>
+
+  <!-- Bottom nav -->
+  <nav class="cb-bottom-nav" aria-label="Навигация">
+    <button class="cb-nav-item cb-nav-active" data-screen="scr-projects" aria-label="Проекты">📦</button>
+    <button class="cb-nav-item" data-screen="scr-project" aria-label="Проект">🎮</button>
+    <button class="cb-nav-item" data-screen="scr-blocks" aria-label="Блоки">🧱</button>
+    <button class="cb-nav-item" data-screen="scr-sprite" aria-label="Спрайт">🎨</button>
+  </nav>
+
+</div>
+<script src="app.js"></script>
 </body>
 </html>
